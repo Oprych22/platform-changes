@@ -1,0 +1,6 @@
+# Search engines and AI search crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot,
+# PerplexityBot, Google-Extended) are all welcome on the landing page.
+# /mcp is the MCP endpoint (JSON-RPC over POST), not a page.
+User-agent: *
+Allow: /
+Disallow: /mcp

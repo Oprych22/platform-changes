@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Example platform</title>
+  <item><title>Old API is deprecated</title><link>https://example.com/old-api</link><guid>post-1</guid>
+    <pubDate>Mon, 02 Nov 2026 10:00:00 +0200</pubDate>
+    <description>&lt;p&gt;The old API &lt;b&gt;stops&lt;/b&gt; on 1 March.&lt;/p&gt;</description></item>
+  <item><title></title><link>https://example.com/untitled</link><guid>post-2</guid></item>
+  <item><title>No date here</title><link>https://example.com/no-date</link><guid>post-3</guid></item>
+</channel></rss>

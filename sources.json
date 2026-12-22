@@ -1,0 +1,144 @@
+[
+  {
+    "id": "apple-developer-news",
+    "name": "Apple Developer News",
+    "platform": "apple",
+    "category": "app-store",
+    "url": "https://developer.apple.com/news/rss/news.rss",
+    "site": "https://developer.apple.com/news/"
+  },
+  {
+    "id": "android-developers-blog",
+    "name": "Android Developers Blog",
+    "platform": "android",
+    "category": "app-store",
+    "url": "https://android-developers.googleblog.com/feeds/posts/default",
+    "site": "https://android-developers.googleblog.com/"
+  },
+  {
+    "id": "github-changelog",
+    "name": "GitHub Changelog",
+    "platform": "github",
+    "category": "dev-platform",
+    "url": "https://github.blog/changelog/feed/",
+    "site": "https://github.blog/changelog/"
+  },
+  {
+    "id": "vercel-changelog",
+    "name": "Vercel Changelog",
+    "platform": "vercel",
+    "category": "hosting",
+    "url": "https://vercel.com/atom",
+    "site": "https://vercel.com/changelog"
+  },
+  {
+    "id": "cloudflare-changelog",
+    "name": "Cloudflare Changelog",
+    "platform": "cloudflare",
+    "category": "hosting",
+    "url": "https://developers.cloudflare.com/changelog/rss/index.xml",
+    "site": "https://developers.cloudflare.com/changelog/"
+  },
+  {
+    "id": "expo-changelog",
+    "name": "Expo Changelog",
+    "platform": "expo",
+    "category": "mobile-framework",
+    "url": "https://expo.dev/changelog/rss.xml",
+    "site": "https://expo.dev/changelog"
+  },
+  {
+    "id": "supabase-releases",
+    "name": "Supabase Releases",
+    "platform": "supabase",
+    "category": "backend",
+    "url": "https://github.com/supabase/supabase/releases.atom",
+    "site": "https://github.com/supabase/supabase/releases"
+  },
+  {
+    "id": "firebase-js-sdk-releases",
+    "name": "Firebase JS SDK Releases",
+    "platform": "firebase",
+    "category": "backend",
+    "url": "https://github.com/firebase/firebase-js-sdk/releases.atom",
+    "site": "https://github.com/firebase/firebase-js-sdk/releases"
+  },
+  {
+    "id": "play-policy-announcements",
+    "name": "Google Play policy announcements",
+    "platform": "google-play",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://support.google.com/googleplay/android-developer/announcements/13412212",
+    "site": "https://support.google.com/googleplay/android-developer/announcements/13412212",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "id": "play-policy-deadlines",
+    "name": "Google Play policy deadlines",
+    "platform": "google-play",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://support.google.com/googleplay/android-developer/table/12921780",
+    "site": "https://support.google.com/googleplay/android-developer/table/12921780",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "id": "play-policy-archive",
+    "name": "Google Play policy archive",
+    "platform": "google-play",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://support.google.com/googleplay/android-developer/answer/13386702",
+    "site": "https://support.google.com/googleplay/android-developer/answer/13386702",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "id": "play-developer-policy",
+    "name": "Google Play Developer Program Policy",
+    "platform": "google-play",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://support.google.com/googleplay/android-developer/answer/17105854?hl=en",
+    "site": "https://support.google.com/googleplay/android-developer/answer/17105854?hl=en",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "id": "apple-review-guidelines",
+    "name": "Apple App Review Guidelines",
+    "platform": "apple",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "site": "https://developer.apple.com/app-store/review/guidelines/",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "id": "apple-upcoming-requirements",
+    "name": "Apple upcoming requirements",
+    "platform": "apple",
+    "category": "app-store-policy",
+    "kind": "page",
+    "url": "https://developer.apple.com/news/upcoming-requirements/",
+    "site": "https://developer.apple.com/news/upcoming-requirements/",
+    "min_interval_hours": 6,
+    "tags": [
+      "policy"
+    ]
+  }
+]

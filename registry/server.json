@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Oprych22/platform-changes",
+  "title": "Platform Changes",
+  "description": "Live, sourced changes feed: Apple, Google Play, Android, GitHub, Vercel, Cloudflare, Firebase, more.",
+  "version": "0.1.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://changes.bromputers.co.uk/mcp"
+    }
+  ]
+}
