@@ -4,8 +4,21 @@ An MCP server that tells an AI agent what changed this week on the platforms an 
 news, Google Play and App Store policy pages, GitHub, Vercel, Cloudflare, Expo, Supabase and Firebase. Every answer links back
 to the vendor's own page.
 
-It runs on AWS at `https://changes.bromputers.co.uk/mcp`, with no key needed, and is listed in the official MCP registry as
-`io.github.Oprych22/platform-changes`.
+**Live at [changes.bromputers.co.uk](https://changes.bromputers.co.uk)**, where the page shows the latest changes. To use the live server
+from Claude Code, with no key or sign-up:
+
+```sh
+claude mcp add --transport http platform-changes https://changes.bromputers.co.uk/mcp
+```
+
+Then ask "what changed on Apple's platforms this week?". Or call it from any terminal:
+
+```sh
+curl -s https://changes.bromputers.co.uk/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"recent_changes","arguments":{"platform":"apple","days":14,"limit":2}}}'
+```
+
+It runs on AWS and is listed in the official MCP registry as `io.github.Oprych22/platform-changes`.
 
 ## What an answer looks like
 
