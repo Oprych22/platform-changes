@@ -62,7 +62,7 @@ flowchart LR
   entry seen twice is stored once; an edited entry gets a new revision and loses its model rating. Six policy pages have no feed,
   so their visible text is compared with the last copy, and a change of 30 characters or more becomes an item listing what was
   added and removed.
-- **Rating** (`classifier.py`): up to 40 new items an hour go to Claude Haiku 4.5. If that fails, the item keeps its keyword score.
+- **Rating** (`classifier.py`): up to 40 new items an hour go to Claude Haiku 4.5. If that fails, it is tried again next hour; after two answers without a rating it keeps its keyword score.
 - **Answering**: `server.py` is the MCP SDK server, for stdio and local HTTP. On AWS, `lambda_handler.py` answers the same JSON-RPC
   without the SDK, so a cold start stays small. A test checks that both list the same tools with the same input schemas.
 - **Hosting** (`infra/`, CDK): an hourly EventBridge rule runs the poller Lambda, which writes the database to a private S3

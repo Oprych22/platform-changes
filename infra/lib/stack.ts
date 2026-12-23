@@ -151,11 +151,14 @@ export class PlatformChangesStack extends cdk.Stack {
       },
     });
     new s3deploy.BucketDeployment(this, 'DeploySite', {
-      sources: [s3deploy.Source.asset(path.join(__dirname, '..', '..', 'site'), { exclude: ['*.py', '__pycache__'] })],
+      sources: [s3deploy.Source.asset(path.join(__dirname, '..', '..', 'site'), {
+        // digest.json is only a sample: the poller writes the real one hourly, and a deploy must not put the old one back.
+        exclude: ['*.py', '__pycache__', 'digest.json'],
+      })],
       destinationBucket: siteBucket,
       distribution: cdn,
       distributionPaths: ['/*'],
-      prune: false, // keep digest.json, which the poller writes between deploys
+      prune: false, // keep the poller's digest.json
       cacheControl: [s3deploy.CacheControl.setPublic(), s3deploy.CacheControl.maxAge(cdk.Duration.minutes(5))],
     });
     poller.addEnvironment('SITE_BUCKET', siteBucket.bucketName);
@@ -277,7 +280,7 @@ export class PlatformChangesStack extends cdk.Stack {
     });
     alarm('RatingFailing', {
       alarmDescription: 'AI importance rating failed on 3 hourly runs in a row. Items fall back to the keyword heuristic. ' +
-        'The rate log event has last_error.',
+        'The rate log event has last_error and last_bad_answer.',
       metric: new cloudwatch.Metric({ namespace: 'PlatformChanges', metricName: 'RatingFailures', period: hour, statistic: 'Sum' }),
       threshold: 1, evaluationPeriods: 3, datapointsToAlarm: 3,
       comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,

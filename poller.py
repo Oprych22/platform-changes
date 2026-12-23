@@ -146,7 +146,7 @@ def _store_entries(db, entries):
         elif old["content_hash"] != h:
             # Clearing the model rating makes the classifier re-rate the edited text on this or the next run.
             db.execute("UPDATE changes SET title=?, summary=?, tags=?, content_hash=?, revision=revision+1, updated_at=?,"
-                       " ai_importance=NULL WHERE id=?", (e["title"], e["summary"], e["tags"], h, store.now(), e["id"]))
+                       " ai_importance=NULL, ai_bad_answers=0 WHERE id=?", (e["title"], e["summary"], e["tags"], h, store.now(), e["id"]))
             edited += 1
     return new, edited
 

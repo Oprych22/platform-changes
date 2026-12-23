@@ -15,6 +15,8 @@ REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "eu-north
 DEFAULT_LIMIT = 40          # per hourly run: caps cost (about $0.02/run worst case) and run time
 MIN_INTERVAL = 60 / 45      # seconds between calls; the account quota is 50 requests/minute
 MAX_CONSECUTIVE_FAILS = 3   # stop early if Bedrock is down or access was revoked
+MAX_BAD_ANSWERS = 2         # then the item keeps its keyword score; must stay under the RatingFailing alarm's 3 runs in a row
+WAITING = f"ai_importance IS NULL AND ai_bad_answers < {MAX_BAD_ANSWERS}"
 LEVELS = ("high", "medium", "low")
 
 PROMPT = """You rate how important a platform change is for a developer who ships apps or web services on that platform.
@@ -41,7 +43,7 @@ def _parse(text):
 def rate_pending(db, limit=DEFAULT_LIMIT, time_left=lambda: 1e9, client=None):
     """Rate up to `limit` unrated items. time_left() returns seconds remaining in the run. Returns stats."""
     rows = db.execute("SELECT id, platform, title, COALESCE(summary,'') AS summary FROM changes"
-                      " WHERE ai_importance IS NULL ORDER BY published DESC LIMIT ?", (limit,)).fetchall()
+                      f" WHERE {WAITING} ORDER BY published DESC LIMIT ?", (limit,)).fetchall()
     stats = {"rated": 0, "failed": 0, "in_tokens": 0, "out_tokens": 0, "stopped": None}
     if not rows:
         return stats
@@ -59,7 +61,13 @@ def rate_pending(db, limit=DEFAULT_LIMIT, time_left=lambda: 1e9, client=None):
             resp = client.converse(
                 modelId=MODEL, inferenceConfig={"maxTokens": 120, "temperature": 0},
                 messages=[{"role": "user", "content": [{"text": PROMPT % (r["platform"], r["title"], r["summary"][:1500])}]}])
-            level, reason = _parse(resp["output"]["message"]["content"][0]["text"])
+            answer = "".join(part.get("text", "") for part in resp["output"]["message"]["content"])
+            try:
+                level, reason = _parse(answer)
+            except ValueError:  # the model answered, but without a rating: only this counts against the item, an outage does not
+                db.execute("UPDATE changes SET ai_bad_answers=ai_bad_answers+1 WHERE id=?", (r["id"],))
+                stats["last_bad_answer"] = {"id": r["id"], "answer": answer[:300]}
+                raise
         except Exception as e:  # noqa: BLE001 - any failure falls back to the heuristic
             stats["failed"] += 1
             fails += 1
@@ -77,5 +85,5 @@ def rate_pending(db, limit=DEFAULT_LIMIT, time_left=lambda: 1e9, client=None):
         if stats["rated"] % 20 == 0:
             db.commit()
     db.commit()
-    stats["pending"] = db.execute("SELECT COUNT(*) FROM changes WHERE ai_importance IS NULL").fetchone()[0]
+    stats["pending"] = db.execute(f"SELECT COUNT(*) FROM changes WHERE {WAITING}").fetchone()[0]
     return stats

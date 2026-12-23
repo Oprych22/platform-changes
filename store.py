@@ -46,6 +46,7 @@ MIGRATIONS = [
     ("changes", "ai_reason", "TEXT"),
     ("changes", "ai_model", "TEXT"),
     ("changes", "ai_rated_at", "TEXT"),
+    ("changes", "ai_bad_answers", "INTEGER NOT NULL DEFAULT 0"),  # replies without a usable rating; see classifier.MAX_BAD_ANSWERS
 ]
 
 _etag = None  # ETag of the S3 object we last downloaded (per warm Lambda container)
